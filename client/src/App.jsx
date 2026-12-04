@@ -1,13 +1,75 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import heroImg from './assets/hero.png'
 import POSlog from './assets/logo_POS_round_PNG.png'
 import './index.css'
+import { dataFile } from './ProductList.tsx'
 
+function Display({ value, value2, value3, result}) {
+  return (
+    <div className="display">
+      {value} {value2} {value3} = {result}
+    </div>
+    
+  );
+}
+function Display2({ discounts }) {
+  return (
+    <div className="display">
+      {discounts}
+    </div>
+  );
+}
+function Display3({ VAT }) {
+  return (
+    <div className="display">
+      {VAT}
+    </div>
+  );
+}
+function Display4({ result }) {
+  return (
+    <div className="display">
+      {result}
+    </div>
+  );
+}
+
+function ButtonPanel({ onClickButton }) {
+  const buttonValues = ['1', '2', '3', '4', '5', '6', '7', '8','','9','0',''];
+  return (
+    <div className='button-panel'>
+      {buttonValues.map((btn) => (
+        <button key={btn} onClick={() => onClickButton(btn)}>{btn}</button>
+      ))}
+    </div>
+  );
+}
+const operators = ['+','-','*','%']
+function ButtonPanelOps({ onClickButton2 }) {
+  
+  return (
+    <div className='button-panel'>
+      {operators.map((btn) => (
+        <button key={btn} onClick={() => onClickButton2(btn)}>{btn}</button>
+      ))}
+    </div>
+  );
+}
 function App() {
-  const [quantity, setQuantity] = useState(0);
 
 /*
+  const handleButtonClick = (value) =>{
+    if(value === '='){
+      try{
+    setInput(eval(input));
+    } catch(error){
+      setInput('Error Calculator')
+      }
+    } else {
+    setInput(input + value);
+    }
+  };
   const [products, setProducts] = useState();
   const [showActive, setShowActive] = useState(false);
   const [activeProducts, setActiveProducts] = useState([]);
@@ -31,8 +93,6 @@ function App() {
 */
   //const [plu, setPlu] = useState(0);
 /*
-  const calculateGrandTotal = () =>{
-  }
   function NewPLUorProduct({}){
     const [text,setText] = useState('');
 
@@ -40,36 +100,157 @@ function App() {
       setText('');
       onAdd(createPluOrProduct(text));
     }
+  }*/
+ 
+const [selectedItem, setItem] = useState('');
+const keyid = dataFile.map(d => d.productID === selectedItem);
+
+const handleChange = (e, { value }) =>{
+    setItem(e.target.value)
+      console.log("Value Selected")
   }
+const [quantity, setQuantity] = useState(0);
+const [quantity2, setQuantity2] = useState(0);
+const [quantity3, setQuantity3] = useState(0);
+/*
+const DropDown = () => {
+  const [selectPrice, selectedValue] = useState(null);
+  const handleChange = () =>{
+    selectedValue(e.target.value)
+  }
+  console.log("Value Selected")
+}
 */
-
 const updateQuantity = () =>{
-  setQuantity
+  if(quantity<0)
+  setQuantity(0);
+else
+  setQuantity > 0
 }
-const[value, setPriceVal] = useState('');
-const [productTotal, setProductTot] = useState(0);
+const updateQuantity2 = () =>{
+  if(quantity2<0)
+  setQuantity(0);
+else
+  setQuantity > 0
+}
+const updateQuantity3 = () =>{
+  if(quantity3<0)
+  setQuantity(0);
+else
+  setQuantity > 0
+}
+const[pricevalue, setPriceVal] = useState('');
+const[pricevalue2 , setPriceVal2] = useState('');
+const[pricevalue3 , setPriceVal3] = useState('');
+const handleNegativePriceVal = () =>{
+  if(prodSingleLineTot<0)
+    setPriceVal('');   
+  else
+    setPriceVal>0;
+}
+const handleClear =()=>{
+    setPriceVal('0');   
+}
+const [input,setInput] = useState('');
+const [input2] = useState('');
+const [calcButton2, SetCalcVal2] = useState('');
+const prodSingleLineTot = pricevalue *input * quantity;
+let prodSingleLineTot2 = pricevalue2 * quantity2;
+let prodSingleLineTot3 = pricevalue3 * quantity3;
+const subtotal = prodSingleLineTot + prodSingleLineTot2 + prodSingleLineTot3;
+/*
+const onDoubleClickHandler= () =>{
+    console.log("You have Clicked Twice");
+    document.getElementById("demo2").innerHTML =+ input + ('1');
+}
+*/
+useEffect(()=>{
+const element = document.getElementById("number+");
+element.addEventListener("click",
+  function positive(value) {
+    
+    document.getElementById("ops").innerHTML = ("+");
+    
+  }
+);
+const element2 = document.getElementById("number-");
+element2.addEventListener("click",
+  function negavtive() {
+    document.getElementById("ops").innerText = ("-");
+}
+);
+const element3 = document.getElementById("number*");
+element3.addEventListener("click",
+  function multiply() {
+    document.getElementById("ops").innerHTML = ('*');
+});}
+),[];
+//Handle Decrement for Quantity Decrease for 3 Lines
+const handleDecrement = () =>{
+  if(quantity>0)
+    setQuantity(quantity - 1)
+  else
+    setQuantity(0)
+}
+const handleDecrement2 = () =>{
+  if(quantity2>0)
+    setQuantity2(quantity2 - 1)
+  else
+    setQuantity2(0)
+}
+const handleDecrement3 = () =>{
+  if(quantity3>0)
+    setQuantity3(quantity3 - 1)
+  else
+    setQuantity3(0)
+}
+  const [value, setValue] = useState('');
+  const [value2, setValue2] = useState('');
+  const [value3, setValue3] = useState('');
 
+  const onClickButton = (btn) => {
+    if(value.length <10 && value2 === '')
+    setValue(value + btn);
+    
+    else if(value2.length > 0 && value3.length<10)
+    setValue3(value3 + btn);
+  }
+  const onClickButton2 = (btn) => {
+    if(value2.length <1){
+      setValue2(value2 + btn) 
+    }
+    else
+      setValue2('')
+  }
+  //const [result, setResult] = useState(0);
+ // const [result2, setResult2] = useState(0);
+let result =0
+  const addMinusMultipleFunction = () => {
+   // const isOps = (e) => operators.includes(e);
+   // let exp = ["+", "-", "*","."]
+   // console.log(exp.map(x => isOps(x) ? x + "is operator ": x))
+    
+    switch(value2)
+    {
+    case "+":
+    return result = Number(value) + Number(value3);
+    case "-":
+    return result = Number(value) - Number(value3);
+    case "*":
+    return result = Number(value) * Number(value3);
+    case "%":
+    return result = Number(value) % Number(value3);
+    }
+  }
 
-const handleNumber1 = (e) =>{
-  e.preventDefault();
-  setPriceVal(1);
-}
-const handleNumber2 = (e) =>{
-  e.preventDefault();
-  setPriceVal(this.useState);
-
-}
-const calculateProductTotal= (e) =>{
-    e.preventDefault();
-    setProductTot(4);
-}
+  
   
   return (
     <>
-    <section>
+    <section className='background'>
       <img src={POSlog} className="framework" alt="POS logo" width="100" height="100"/>
     </section>
-      <section id="center">
+      <section id="center" className='background'>
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={POSlog} className="framework" alt="React logo" />
@@ -79,7 +260,17 @@ const calculateProductTotal= (e) =>{
           <h2>POS System</h2>   System designed for Browser Use <code>HMR</code>
         </div>
 
-        <div className='hero'>
+<Display value={value} value2 ={value2} value3={value3} result={addMinusMultipleFunction()}></Display>
+
+
+      <ButtonPanel onClickButton={onClickButton}></ButtonPanel>
+      <ButtonPanelOps onClickButton2={onClickButton2}></ButtonPanelOps>
+<div className='button-panel2'><button className='button' id='number+'>Clear All</button>
+<button className='button' id='number-'value={setPriceVal}>Add Price</button>
+<button className='button'  id='number*' value={'*'}>PLU</button>
+</div>
+  <p id='demo2'>{input2}</p>
+        <>
           <table>
             <tr>
                 <th>Item/PLU Code </th>
@@ -88,69 +279,182 @@ const calculateProductTotal= (e) =>{
                 <br></br>
                 <th>Quantity </th>
                 <br></br>
+                <th>VAT Item</th>
+                <br></br>
                 <th>Price Per Unit </th>
                 <br></br>
                 <th>Total </th>
             </tr>
             <tr>
                 <td>
-                  <input  placeholder='100000' ></input>
+                  <label>Use Keypad</label>
+                </td>
+                <br></br>
+                <p></p>
+                <td><label className='hero'>Item Not on Pricelist</label>
+                  </td>
+                <br></br>
+                <td onClick={updateQuantity} >{quantity}</td>
+          <button
+          type="button"
+          className="counter"
+          onClick={() => setQuantity((quantity) => quantity + 1)}>
+          +
+        </button>
+                <button
+          type="button"
+          className="counter"
+          onClick={handleDecrement}>
+          -
+        </button>
+                <br></br>
+                <td>
+                <input type='checkbox' name='vat' defaultChecked='yes' value='1.15'></input>
+                </td>
+                <br></br>
+                <td></td>
+                <br></br>
+                <td><label onChange={handleNegativePriceVal}>{prodSingleLineTot}</label></td>
+            </tr>
+            <tr>
+              <td>
+                  <label></label>
+                </td>
+                <br></br>
+                <p></p>
+                <td><label className='hero' >Choose Item:</label>
+                  <select  className='counter'  name="cars" id="cars">
+                  {dataFile.map(d =>(
+                  <option id='selectOption' value={pricevalue} key={d.productID}>{d.name}{d.size}{d.currency}{(d.price)}</option>
+                  ))}
+                </select></td>
+                <br></br>
+                <td onClick={updateQuantity2} >{quantity2}</td>
+                <button
+          type="button"
+          className="counter"
+          onClick={() => setQuantity2((quantity2) => quantity2 + 1)}>
+          +
+        </button>
+                <button
+          type="button"
+          className="counter"
+          onClick={handleDecrement2}>
+          -
+        </button>
+                <br></br>
+                <td>
+                <input type='checkbox' name='vat' defaultChecked='yes'value='1.15'></input>
+                </td>
+                <br></br>
+                <td>
+                  <input className='counter' onLoadedData={keyid.price} type='label' value={pricevalue2} min={0} key={keyid} onChange={e => setPriceVal2(e.target.value)} placeholder={dataFile.map(d =>d.price)}></input>
+                </td>
+                <br></br>
+                <td><label onChange={setPriceVal2}>{prodSingleLineTot2}</label></td>
+            </tr>
+            <tr>
+              <td>
+                  <label></label>
                 </td>
                 <br></br>
                 <p></p>
                 <td><label className='hero' for="cars">Choose Item:</label>
-                  <select className='hero' name="cars" id="cars">
-                  <option onChange={setPriceVal} value={value}>Volvo</option>
-                  <option value="200">Saab</option>
-                  <option value="300">Mercedes</option>
-                  <option value="400">Audi</option>
+                  <select className='counter' name="cars" id="cars">
+                  {dataFile.map(d =>(
+                  <option onChange={setPriceVal} value={pricevalue} key={d.id}>{d.name}{d.size}{d.currency}{d.price}</option>
+                  ))}
                 </select></td>
                 <br></br>
-                <td onclick={updateQuantity} id="txtQuantity">{quantity}</td>
-                <br></br>
-                <td>
-                  <input value={value} onChange={e => setPriceVal(e.target.value)} placeholder='45.00' id="txtPricePerUnit" ></input>
-                </td>
-                <br></br>
-                <td><label onChange={setPriceVal} value={value}>{value*quantity}</label> </td>
-            </tr>
-          </table>
-        </div>
-
-        <div classname = "counter">
-        
-        <p ><button className='counter' onClick={handleNumber1} value={setPriceVal}>1</button><button className='counter' onclick={handleNumber2} value={value}>2</button><button className='counter' value={3}>3</button></p>
-        <p><button className='counter'onclick={productTotal} value={calculateProductTotal}>4</button><button className='counter' value={5}>5</button><button className='counter' value={6}>6</button></p>
-        <p><button className='counter' value={7}>7</button><button className='counter' value={8}>8</button><button  className='counter' value={9}>9</button></p>
-        <p><button className='counter'>C</button><button className='counter' value={0}>0</button><button className='counter'>.</button></p>
-        
-        
-        <p><button className='counter'>Equals</button><button className='counter'>Price</button><button className='counter'>PLU</button></p>
-        <p><button onclick="res.redirect('/api/products')" type="button" className="counter">View Products</button>
-        <button onclick="app.emit('NewPLUorProduct()', product)" type="button" className="counter">Add Product</button>
-
-        <button onclick="validateProductData()='/api/products'" type="button" className="counter">View Products</button></p>
-        <button onclick="res.redirect('/api/orders')" type="button" className="counter">View Orders</button>
-        <button onclick="res.redirect('/api/checkout')" type="button" className="counter">Checkout</button>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setQuantity((quantity) => quantity + 1)}
-        >
-          Increase Quantity
-        </button> 
+                <td onClick={updateQuantity3} >{quantity3}</td>
                 <button
           type="button"
           className="counter"
-          onClick={() => setQuantity((quantity) => quantity - 1)}
-        >
-          Decrease Quantity
+          onClick={() => setQuantity3((quantity3) => quantity3 + 1)}>
+          +
         </button>
-        </div>
-      </section>
-        
-      <div className="ticks"></div>
+                <button
+          type="button"
+          className="counter"
+          onClick={handleDecrement3}>
+          -
+        </button>
+                <br></br>
+                <td>
+                <input type='checkbox' name='vat' defaultChecked='yes'value='1.15'></input>
+                </td>
+                <br></br>
+                <td>
+                  <input className='counter' type='label' value={pricevalue3} min={0} onChange={e => setPriceVal3(e.target.value)} placeholder='45.00'></input>
+                </td>
+                <br></br>
+                <td><label onChange={setPriceVal3}>{prodSingleLineTot3}</label></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Subtotal</td>
+              <td></td>
+              <td><h2>{Math.floor(subtotal)}</h2></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Discounts</td>
+              <Display2 value2 = {value2}></Display2>
+            </tr>
+                        <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>VAT</td>
+              <Display3 value3={value3}></Display3>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Grand total Incl VAT(15%)</td>
+              <td></td>
+              <td><h2>{Math.floor(subtotal *(1.15))}</h2></td>
+            </tr>
+          </table>
+        </>
 
+        <div classname = "button-panel">
+        {input}{setInput}
+        
+        <p><button className='counter'>Equals</button><button className='counter'>Price</button><button className='counter'>PLU</button></p>
+        <p><button onClick={event => window.location.ancestorOrigins='/api/products'} type="button" className="counter">View Products</button>
+        <button onClick="app.emit('NewPLUorProduct()', product)" type="button" className="counter">Add Product</button>
+        <button onClick="validateProductData()='/api/products'" type="button" className="counter">Edit Product</button></p>
+        <button onClick="res.redirect('/api/orders')" type="button" className="counter">View Orders</button>
+        <button onClick="res.redirect('/api/checkout')" type="button" className="counter">Submit Order</button>
+      </div>
+      </section>
+      <div className="ticks"></div>
       <section id="next-steps">
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
@@ -207,13 +511,9 @@ const calculateProductTotal= (e) =>{
                 X.com
               </a>
             </li>
-            <li>
-
-            </li>
           </ul>
         </div>
       </section>
-
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>

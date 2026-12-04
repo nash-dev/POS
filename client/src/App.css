@@ -58,6 +58,7 @@
   }
 }
 
+
 #center {
   display: flex;
   flex-direction: column;
@@ -168,6 +169,9 @@
     }
   }
 }
+th, td {
+  padding: 15px;
+}
 
 #spacer {
   height: 88px;
@@ -176,7 +180,9 @@
     height: 48px;
   }
 }
-
+.background{
+  background-color: lightskyblue;
+}
 .ticks {
   position: relative;
   width: 100%;
@@ -197,4 +203,41 @@
     right: 0;
     border-right-color: var(--border);
   }
+}
+.calculator {
+    width: 300px;
+    margin: 50px auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.display {
+    background: #f0f0f0;
+    padding: 20px;
+    font-size: 2em;
+    text-align: right;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.button-panel {
+    border-radius: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.button-panelOps {
+    border-radius: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 0.8fr);
+}
+@font-face {
+  font-family: 'Modern-day-sans';
+  src: local('C://Users//avina/Documents/GitHub/POS/client/src/assets/fonts/modernDaysSanAviV2.ttf'),
+    url('C://Users/avina/Documents/GitHub/POS/client/src/assets/fonts/modernDaysSanAviV2.ttf') format('truetype');
+}
+button {
+  border-radius: 25px;
+    padding: 20px;
+    font-size: 1.5em;
+    
 }

@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 
@@ -19,7 +20,7 @@ function addtoCart(product) {
     }
     existingProduct.stock -= product.quantity;
     return { success: true, message: "Product added to cart", product: existingProduct };
-}   
+}
 
 // Get a single product by ID (Useful for barcode scanner lookups)
 router.get('/:id', (req, res) => {
