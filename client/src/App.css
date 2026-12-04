@@ -230,11 +230,6 @@ th, td {
     display: grid;
     grid-template-columns: repeat(4, 0.8fr);
 }
-@font-face {
-  font-family: 'Modern-day-sans';
-  src: local('C://Users//avina/Documents/GitHub/POS/client/src/assets/fonts/modernDaysSanAviV2.ttf'),
-    url('C://Users/avina/Documents/GitHub/POS/client/src/assets/fonts/modernDaysSanAviV2.ttf') format('truetype');
-}
 button {
   border-radius: 25px;
     padding: 20px;
