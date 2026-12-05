@@ -5,6 +5,23 @@ import POSlog from './assets/logo_POS_round_PNG.png'
 import './index.css'
 import { dataFile } from './ProductList.tsx'
 
+/*
+const Createtable = () =>{
+
+  const theadData = ["ItemPLUCode","Description","Quantity","VAT","PricePerUnit","Total"];
+
+
+  const tbodyData = [
+
+    {productID:124021,name:"Lamb Curry    ",size:"Std	 ",currency:"R",price:145},
+  ]
+  return(
+  <div>
+    <Table theadData={theadData} tbodyData={tbodyData} />
+  </div>
+  );
+};
+*/
 function Display({ value, value2, value3, result}) {
   return (
     <div className="display">
@@ -148,7 +165,7 @@ const handleNegativePriceVal = () =>{
   else
     setPriceVal>0;
 }
-const handleClear =()=>{
+const handleClearforTable =()=>{
     setPriceVal('0');   
 }
 const [input,setInput] = useState('');
@@ -221,7 +238,8 @@ const handleDecrement3 = () =>{
     }
     else
       setValue2('')
-  }
+  } 
+
   //const [result, setResult] = useState(0);
  // const [result2, setResult2] = useState(0);
 let result =0
@@ -239,13 +257,40 @@ let result =0
     case "*":
     return result = Number(value) * Number(value3);
     case "%":
-    return result = Number(value) % Number(value3);
+    return result = (Number(value)/Number(value3)) * 100 + "%";
     }
   }
+  
+  const AddDiscountFunction= () =>{
+    switch(value2)
+    {
+      case "%":
+      return result =  subtotal * (Number(value)/Number(value3));
+    }
+  }
+const discount =AddDiscountFunction();
 
-  
-  
-  return (
+  const removeNaN = () =>{
+    if(subtotal!=undefined)
+    {
+      return subtotal;
+    }
+    else
+    {
+      return 0;
+    }
+  }
+// Clears the Calculator to NIL for Fresh Restart Calculations
+const ClearAll = () => {
+ setValue('')
+ setValue2('')
+ setValue3('')
+}
+const subtotalValAfterDiscount = (Math.floor(subtotal))-(Number(result));
+const vatAmt = Math.fround(subtotalValAfterDiscount *(1.15)) - (subtotalValAfterDiscount);
+const GrandTotal = subtotalValAfterDiscount  - vatAmt ;
+
+return (
     <>
     <section className='background'>
       <img src={POSlog} className="framework" alt="POS logo" width="100" height="100"/>
@@ -265,9 +310,13 @@ let result =0
 
       <ButtonPanel onClickButton={onClickButton}></ButtonPanel>
       <ButtonPanelOps onClickButton2={onClickButton2}></ButtonPanelOps>
-<div className='button-panel2'><button className='button' id='number+'>Clear All</button>
+<div className='button-panel2'>
+  <button className='button' id='number+' onClick={ClearAll}>Clear All</button>
 <button className='button' id='number-'value={setPriceVal}>Add Price</button>
 <button className='button'  id='number*' value={'*'}>PLU</button>
+<button className='button' onClick={AddDiscountFunction}  id='number*' value={'*'}>Discount%</button>
+
+
 </div>
   <p id='demo2'>{input2}</p>
         <>
@@ -401,7 +450,7 @@ let result =0
               <td></td>
               <td>Subtotal</td>
               <td></td>
-              <td><h2>{Math.floor(subtotal)}</h2></td>
+              <td><h2>{subtotalValAfterDiscount}</h2></td>
             </tr>
             <tr>
               <td></td>
@@ -412,8 +461,10 @@ let result =0
               <td></td>
               <td></td>
               <td></td>
-              <td>Discounts</td>
+              <td>Discounts(%)</td>
               <Display2 value2 = {value2}></Display2>
+              <td onClick={result} >{result}</td>
+          <td>{AddDiscountFunction}</td>
             </tr>
                         <tr>
               <td></td>
@@ -424,8 +475,10 @@ let result =0
               <td></td>
               <td></td>
               <td></td>
-              <td>VAT</td>
+              <td>VAT(15%)</td>
               <Display3 value3={value3}></Display3>
+              <td>{vatAmt}</td>
+
             </tr>
             <tr>
               <td></td>
@@ -438,7 +491,8 @@ let result =0
               <td></td>
               <td>Grand total Incl VAT(15%)</td>
               <td></td>
-              <td><h2>{Math.floor(subtotal *(1.15))}</h2></td>
+              <td><h2>{GrandTotal}</h2></td>
+             
             </tr>
           </table>
         </>
