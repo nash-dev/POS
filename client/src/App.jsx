@@ -260,7 +260,7 @@ let result =0
     return result = (Number(value)/Number(value3)) * 100 + "%";
     }
   }
-  
+  /*
   const AddDiscountFunction= () =>{
     switch(value2)
     {
@@ -269,7 +269,7 @@ let result =0
     }
   }
 const discount =AddDiscountFunction();
-
+*/
   const removeNaN = () =>{
     if(subtotal!=undefined)
     {
@@ -286,7 +286,7 @@ const ClearAll = () => {
  setValue2('')
  setValue3('')
 }
-const subtotalValAfterDiscount = (Math.floor(subtotal))-(Number(result));
+const subtotalValAfterDiscount = (Math.floor(subtotal));
 const vatAmt = Math.fround(subtotalValAfterDiscount *(1.15)) - (subtotalValAfterDiscount);
 const GrandTotal = subtotalValAfterDiscount  - vatAmt ;
 
@@ -314,7 +314,7 @@ return (
   <button className='button' id='number+' onClick={ClearAll}>Clear All</button>
 <button className='button' id='number-'value={setPriceVal}>Add Price</button>
 <button className='button'  id='number*' value={'*'}>PLU</button>
-<button className='button' onClick={AddDiscountFunction}  id='number*' value={'*'}>Discount%</button>
+<button className='button'  id='number*' value={'*'}>Discount%</button>
 
 
 </div>
@@ -463,8 +463,8 @@ return (
               <td></td>
               <td>Discounts(%)</td>
               <Display2 value2 = {value2}></Display2>
-              <td onClick={result} >{result}</td>
-          <td>{AddDiscountFunction}</td>
+              <td onClick={result}></td>
+          <td></td>
             </tr>
                         <tr>
               <td></td>
