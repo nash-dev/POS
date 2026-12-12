@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import heroImg from './assets/hero.png'
 import POSlog from './assets/logo_POS_round_PNG.png'
@@ -22,6 +22,31 @@ const Createtable = () =>{
   );
 };
 */
+// Test Table for Display Product Listing
+function TableProducts(name, price)
+{
+  return (
+    <div className='counter'>
+  <table>
+  {
+  dataFile.map((prod) =>
+    <tr>
+      <td><select key={prod.name}> {dataFile.map((p) =>p.name)}
+        <option key={prod.name}>{[prod.price]}
+        </option>
+
+      </select>
+      
+      </td>
+      <td>{prod.price}</td>
+    </tr>
+  )
+}
+  </table>
+</div>
+  );
+}
+// Displaty the calculator values
 function Display({ value, value2, value3, result}) {
   return (
     <div className="display">
@@ -30,6 +55,7 @@ function Display({ value, value2, value3, result}) {
     
   );
 }
+//Display discounts ---Still need to complete---
 function Display2({ discounts }) {
   return (
     <div className="display">
@@ -37,6 +63,7 @@ function Display2({ discounts }) {
     </div>
   );
 }
+// Display VAT amount for invoice 
 function Display3({ VAT }) {
   return (
     <div className="display">
@@ -73,6 +100,23 @@ function ButtonPanelOps({ onClickButton2 }) {
     </div>
   );
 }
+/*
+function checkItemSelected(elem){
+  document.getElementById('vatID').disabled != elem.selectedItem;
+}
+let vatChecked =0;
+
+const VatComp = ({ queryVATPerProd }) => {
+
+
+
+  return(
+
+  );
+};
+
+*/
+
 function App() {
 
 /*
@@ -118,7 +162,12 @@ function App() {
       onAdd(createPluOrProduct(text));
     }
   }*/
- 
+const [stateForCheckBox, setCheckBox]= useState(false);
+const [exVatProdVal2] = useState(0)
+
+const [selectOption, setSelectionOption] = useState(["Yes","No"])
+
+
 const [selectedItem, setItem] = useState('');
 const keyid = dataFile.map(d => d.productID === selectedItem);
 
@@ -159,21 +208,71 @@ else
 const[pricevalue, setPriceVal] = useState('');
 const[pricevalue2 , setPriceVal2] = useState('');
 const[pricevalue3 , setPriceVal3] = useState('');
+const handleCheckBox2 = () => {
+  if(document.getElementById('vatID2') !== disabled)
+  setCheckBox(true);
+  else
+  {
+  setCheckBox(false)
+  exVatProdVal2 = pricevalue2 * 85/100
+
+  }
+}
 const handleNegativePriceVal = () =>{
   if(prodSingleLineTot<0)
-    setPriceVal('');   
+    setPriceVal('');
   else
     setPriceVal>0;
 }
 const handleClearforTable =()=>{
-    setPriceVal('0');   
+    setPriceVal('0');
 }
 const [input,setInput] = useState('');
 const [input2] = useState('');
-const [calcButton2, SetCalcVal2] = useState('');
+const [name, SetName] = useState('');
+
+  const [queryVat, setVatQuery] = useState('');
+const reference = useRef(null);
+    
+const handleQueryChange2 = (e) => {
+    if (e.target.checked){
+      setVatQuery(e.target.value = 15);
+    }else if(!e.target.checked) {
+      setVatQuery(e.target.value = 0);
+    }
+  }
+
+  const [queryVat3, setVatQuery3] = useState('');
+const handleQueryChange3 = (e) => {
+    if (e.target.checked){
+      setVatQuery3(e.target.value = 15);
+    }else if(!e.target.checked) {
+      setVatQuery3(e.target.value = 0);
+    }
+  }
+const handleProductLine2 = () =>{
+  if(queryVat>0)
+  {
+    return (pricevalue2 * quantity2 )  + (pricevalue2 * quantity2 *queryVat/100);
+  }
+  else{
+    return (pricevalue2 * quantity2 );
+  }
+}
+
+const handleProductLine3 = () =>{
+  if(queryVat3>0)
+  {
+    return (pricevalue3 * quantity3 )  + (pricevalue3 * quantity3 *queryVat3/100);
+  }
+  else{
+    return (pricevalue3 * quantity3 );
+  }
+}
+const prodSingleLineTot2 = handleProductLine2();
+const prodSingleLineTot3 = handleProductLine3();
 const prodSingleLineTot = pricevalue *input * quantity;
-let prodSingleLineTot2 = pricevalue2 * quantity2;
-let prodSingleLineTot3 = pricevalue3 * quantity3;
+
 const subtotal = prodSingleLineTot + prodSingleLineTot2 + prodSingleLineTot3;
 /*
 const onDoubleClickHandler= () =>{
@@ -281,14 +380,17 @@ const discount =AddDiscountFunction();
     }
   }
 // Clears the Calculator to NIL for Fresh Restart Calculations
+
+
 const ClearAll = () => {
  setValue('')
  setValue2('')
  setValue3('')
 }
 const subtotalValAfterDiscount = (Math.floor(subtotal));
-const vatAmt = Math.fround(subtotalValAfterDiscount *(1.15)) - (subtotalValAfterDiscount);
-const GrandTotal = subtotalValAfterDiscount  - vatAmt ;
+const vatAmt = (pricevalue2 * quantity2 * (queryVat/100)) + (pricevalue3 * quantity3 * (queryVat3/100));
+const GrandTotal = subtotalValAfterDiscount;
+
 
 return (
     <>
@@ -318,6 +420,7 @@ return (
 
 
 </div>
+
   <p id='demo2'>{input2}</p>
         <>
           <table>
@@ -334,6 +437,7 @@ return (
                 <br></br>
                 <th>Total </th>
             </tr>
+            
             <tr>
                 <td>
                   <label>Use Keypad</label>
@@ -358,7 +462,6 @@ return (
         </button>
                 <br></br>
                 <td>
-                <input type='checkbox' name='vat' defaultChecked='yes' value='1.15'></input>
                 </td>
                 <br></br>
                 <td></td>
@@ -379,7 +482,7 @@ return (
                 </select></td>
                 <br></br>
                 <td onClick={updateQuantity2} >{quantity2}</td>
-                <button
+          <button
           type="button"
           className="counter"
           onClick={() => setQuantity2((quantity2) => quantity2 + 1)}>
@@ -393,11 +496,27 @@ return (
         </button>
                 <br></br>
                 <td>
-                <input type='checkbox' name='vat' defaultChecked='yes'value='1.15'></input>
+                  
+      
+    <div ref={reference}>
+            <label htmlFor="two" className="block">
+              <input
+                type="checkbox"
+                id="two"
+                onChange={handleQueryChange2}
+                value="15"
+                defaultChecked={0}
+                className="m-3"
+              />
+              {queryVat}%
+              
+            </label>
+    </div>
+                
                 </td>
                 <br></br>
                 <td>
-                  <input className='counter' onLoadedData={keyid.price} type='label' value={pricevalue2} min={0} key={keyid} onChange={e => setPriceVal2(e.target.value)} placeholder={dataFile.map(d =>d.price)}></input>
+                  <input className='counter' onLoadedData={keyid.price} type='label' value={pricevalue2} min={0} key={keyid} onChange={e => setPriceVal2(e.target.value)} placeholder='100.00'></input>
                 </td>
                 <br></br>
                 <td><label onChange={setPriceVal2}>{prodSingleLineTot2}</label></td>
@@ -409,7 +528,7 @@ return (
                 <br></br>
                 <p></p>
                 <td><label className='hero' for="cars">Choose Item:</label>
-                  <select className='counter' name="cars" id="cars">
+                  <select className='counter' id="productsID">
                   {dataFile.map(d =>(
                   <option onChange={setPriceVal} value={pricevalue} key={d.id}>{d.name}{d.size}{d.currency}{d.price}</option>
                   ))}
@@ -430,7 +549,20 @@ return (
         </button>
                 <br></br>
                 <td>
-                <input type='checkbox' name='vat' defaultChecked='yes'value='1.15'></input>
+                      <div ref={reference}>
+            <label htmlFor="three" className="block">
+              <input
+                type="checkbox"
+                id="three"
+                onChange={handleQueryChange3}
+                value="15"
+                defaultChecked={0}
+                className="m-3"
+              />
+              {queryVat3}%
+              
+            </label>
+    </div>
                 </td>
                 <br></br>
                 <td>
@@ -492,7 +624,7 @@ return (
               <td>Grand total Incl VAT(15%)</td>
               <td></td>
               <td><h2>{GrandTotal}</h2></td>
-             
+            
             </tr>
           </table>
         </>
