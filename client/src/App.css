@@ -1,14 +1,14 @@
 import
 
 .counter {
-  font-size: 16px;
+  font-size: 15px;
   padding: 5px 10px;
   border-radius: 5px;
   color: var(--accent);
   background: var(--accent-bg);
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   transition: border-color 0.3s;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
 
   &:hover {
     border-color: var(--accent-border);
@@ -88,6 +88,14 @@ import
     gap: 18px;
   }
 }
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.wrapper > * {
+  padding: 20px;
+}
 
 #next-steps {
   display: flex;
@@ -123,6 +131,9 @@ import
   }
 }
 
+div.tablecontainer {
+  overflow-x: auto;
+}
 #next-steps ul {
   list-style: none;
   padding: 0;
@@ -134,22 +145,17 @@ import
     height: 18px;
   }
 
-  .table {
-      display: flex;
-    }
 
-    .table .col {
-      width: 25%;
-    }
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
 
-    @media screen and (max-width: 786px) {
-      .table {
-        flex-wrap: wrap;
-      }
-      .table .col {
-        width: 50%;
-      }
-    }
+table, th, td {
+   border: 1px solid #ddd;
+   padding: 8px;
+   text-align: left;
+}
 
   a {
     color: var(--text-h);
@@ -167,13 +173,13 @@ import
       box-shadow: var(--shadow);
     }
     .button-icon {
-      height: 18px;
-      width: 18px;
+      height: 5px;
+      width: 5px;
     }
   }
 
   @media (max-width: 768px) {
-    margin-top: 20px;
+    margin-top: 10px;
     flex-wrap: wrap;
     justify-content: center;
 

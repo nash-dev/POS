@@ -1,10 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import './App.css'
 import heroImg from './assets/hero.png'
 import POSlog from './assets/logo_POS_round_PNG.png'
 import './index.css'
 import { dataFile } from './ProductList.tsx'
 
+//get device dimension to scale for browser. Need to test for production
+function getDeviceDimensions()// get the width and height ofthe viewing device based on its OS
+{
+    screenWidth = window.screen.width;// get the width
+    screenHeight = window.screen.height;                                                // get the height 
+    var computedPixelRatio =  (window.screen.availWidth / document.documentElement.clientWidth);                        // a more reliable measure of device pixel ratio due to android firefox bugs...
+    computedPixelRatio = window.devicePixelRatio >= computedPixelRatio ? window.devicePixelRatio : computedPixelRatio;  // select whichever value is larger between pixel ratio methods
+    if (navigator.userAgent.indexOf('Android') != -1)                                   // if the client is on an android system
+    {
+        screenWidth = screenWidth / computedPixelRatio;                                 // divide the reported width by the pixel ratio
+        screenHeight = screenHeight / computedPixelRatio;                               // divide the reported height by the pixel ratio
+    }
+    //alert(screenWidth + " " + screenHeight + " " + window.devicePixelRatio + " " + computedPixelRatio);
+}
 // Test Table for Display Product Listing
 function TableProducts(name, price)
 {
@@ -187,6 +201,7 @@ const onDoubleClickHandler= () =>{
 }
 */
 //Handles operators of different operator functions
+/*
 useEffect(()=>{
 const element = document.getElementById("number+");
 element.addEventListener("click",
@@ -206,6 +221,7 @@ element3.addEventListener("click",
     document.getElementById("ops").innerHTML = ('*');
 });}
 ),[];
+*/
 //Handle Decrement for Quantity Decrease for 3 Lines
 const handleDecrement = () =>{
   if(quantity>0)
@@ -313,9 +329,9 @@ return (
       <ButtonPanel onClickButton={onClickButton}></ButtonPanel>
       <ButtonPanelOps onClickButton2={onClickButton2}></ButtonPanelOps>
 <div className='button-panel2'>
-  <button className='button' id='number+' onClick={ClearAll}>Clear All</button>
-<button className='button' id='number-'value={setPriceVal}>Add Price</button>
-<button className='button'  id='number*' value={'*'}>PLU</button>
+  <button className='button' onClick={ClearAll}>Clear All</button>
+<button className='button' value={setPriceVal}>Add Price</button>
+<button className='button'  >PLU</button>
 <br></br>
 <button className='button'  onClick={onClickButtonforDiscounts}>Discount%</button>
 <button className='button' onClick={onClickButtonforTipsGratuity}>Add Gratuity</button>
@@ -325,17 +341,18 @@ return (
 
   <p id='demo2'>{input2}</p>
         <>
-          <table>
+        <div class="tablecontainer">
+          <table className='col' width='auto' border={1} >
             <tr>
-                <th>Item/PLU Code </th>
+                <th className='col'>Item/PLU Code </th>
                 <br></br>
-                <th>Description </th>
+                <th scope="col">Description </th>
                 <br></br>
-                <th>Quantity </th>
+                <th scope="col">Quantity </th>
                 <br></br>
-                <th>VAT Item</th>
+                <th scope="col">VAT Item</th>
                 <br></br>
-                <th>Price Per Unit </th>
+                <th scope="col">Price Per Unit </th>
                 <br></br>
                 <th>Total </th>
             </tr>
@@ -352,13 +369,13 @@ return (
                 <td onClick={updateQuantity} >{quantity}</td>
           <button
           type="button"
-          className="counter"
+          className="button-icon"
           onClick={() => setQuantity((quantity) => quantity + 1)}>
           +
         </button>
                 <button
           type="button"
-          className="counter"
+          className="button-icon"
           onClick={handleDecrement}>
           -
         </button>
@@ -386,13 +403,13 @@ return (
                 <td onClick={updateQuantity2} >{quantity2}</td>
           <button
           type="button"
-          className="counter"
+          className="button-icon"
           onClick={() => setQuantity2((quantity2) => quantity2 + 1)}>
           +
         </button>
                 <button
           type="button"
-          className="counter"
+          className="button-icon"
           onClick={handleDecrement2}>
           -
         </button>
@@ -439,13 +456,13 @@ return (
                 <td onClick={updateQuantity3} >{quantity3}</td>
                 <button
           type="button"
-          className="counter"
+          className="button-icon "
           onClick={() => setQuantity3((quantity3) => quantity3 + 1)}>
           +
         </button>
                 <button
           type="button"
-          className="counter"
+          className="button-icon "
           onClick={handleDecrement3}>
           -
         </button>
@@ -496,7 +513,7 @@ return (
               <td></td>
               <td></td>
               <td>Discounts(% OR AMOUNT)</td>
-              <Display2 value2 = {value2}></Display2>
+
               <td>{discounts}</td>
               <td onClick={result}></td>
           <td></td>
@@ -545,6 +562,7 @@ return (
             
             </tr>
           </table>
+        </div>
         </>
 
         <div classname = "button-panel">
