@@ -5,23 +5,6 @@ import POSlog from './assets/logo_POS_round_PNG.png'
 import './index.css'
 import { dataFile } from './ProductList.tsx'
 
-/*
-const Createtable = () =>{
-
-  const theadData = ["ItemPLUCode","Description","Quantity","VAT","PricePerUnit","Total"];
-
-
-  const tbodyData = [
-
-    {productID:124021,name:"Lamb Curry    ",size:"Std	 ",currency:"R",price:145},
-  ]
-  return(
-  <div>
-    <Table theadData={theadData} tbodyData={tbodyData} />
-  </div>
-  );
-};
-*/
 // Test Table for Display Product Listing
 function TableProducts(name, price)
 {
@@ -55,7 +38,7 @@ function Display({ value, value2, value3, result}) {
     
   );
 }
-//Display discounts ---Still need to complete---
+//Display 2 and 4 discounts ---Still need to complete---
 function Display2({ discounts }) {
   return (
     <div className="display">
@@ -71,14 +54,14 @@ function Display3({ VAT }) {
     </div>
   );
 }
-function Display4({ result }) {
+function Display4({ tips }) {
   return (
     <div className="display">
-      {result}
+      {tips}
     </div>
   );
 }
-
+// ButtonPanel for Calculator
 function ButtonPanel({ onClickButton }) {
   const buttonValues = ['1', '2', '3', '4', '5', '6', '7', '8','','9','0',''];
   return (
@@ -89,6 +72,7 @@ function ButtonPanel({ onClickButton }) {
     </div>
   );
 }
+//Operators for Calculator
 const operators = ['+','-','*','%']
 function ButtonPanelOps({ onClickButton2 }) {
   
@@ -100,93 +84,27 @@ function ButtonPanelOps({ onClickButton2 }) {
     </div>
   );
 }
-/*
-function checkItemSelected(elem){
-  document.getElementById('vatID').disabled != elem.selectedItem;
-}
-let vatChecked =0;
-
-const VatComp = ({ queryVATPerProd }) => {
-
-
-
-  return(
-
-  );
-};
-
-*/
-
 function App() {
-
-/*
-  const handleButtonClick = (value) =>{
-    if(value === '='){
-      try{
-    setInput(eval(input));
-    } catch(error){
-      setInput('Error Calculator')
-      }
-    } else {
-    setInput(input + value);
-    }
-  };
-  const [products, setProducts] = useState();
-  const [showActive, setShowActive] = useState(false);
-  const [activeProducts, setActiveProducts] = useState([]);
-  const [visibleProducts, setVisibleProducts] = useState([]);
-  const [footer, setFooter] = useState(null);
-  const [qty, setQty] = useState(0);
-  const [price, setUnitPrice] = useState();
-  useEffect(() => {
-    setActiveProducts(products.setProducts(prod => !prod.completed));
-  },[products]);
-  useEffect(() => {
-    setVisibleTodos(showActive ? activeProducts: products);
-  },[showActive, products, activeProducts]);
-  useEffect(() => {
-  setFooter(
-    <footer>
-      {activeTodos.length} todos left
-    </footer>
-  );
-  },[activeTodos]);
-*/
-  //const [plu, setPlu] = useState(0);
-/*
-  function NewPLUorProduct({}){
-    const [text,setText] = useState('');
-
-    function handleAddClick(){
-      setText('');
-      onAdd(createPluOrProduct(text));
-    }
-  }*/
-const [stateForCheckBox, setCheckBox]= useState(false);
-const [exVatProdVal2] = useState(0)
-
-const [selectOption, setSelectionOption] = useState(["Yes","No"])
-
-
+//Select item set useState variable to store the keyid 
 const [selectedItem, setItem] = useState('');
 const keyid = dataFile.map(d => d.productID === selectedItem);
-
+/*
 const handleChange = (e, { value }) =>{
     setItem(e.target.value)
       console.log("Value Selected")
-  }
+  }*/
+//Stores the quantity variable in a get and set usestate variables
 const [quantity, setQuantity] = useState(0);
 const [quantity2, setQuantity2] = useState(0);
 const [quantity3, setQuantity3] = useState(0);
-/*
-const DropDown = () => {
+/*const DropDown = () => {
   const [selectPrice, selectedValue] = useState(null);
   const handleChange = () =>{
     selectedValue(e.target.value)
   }
   console.log("Value Selected")
-}
-*/
+}*/
+//Update for button click to update qauntity for products
 const updateQuantity = () =>{
   if(quantity<0)
   setQuantity(0);
@@ -205,35 +123,23 @@ const updateQuantity3 = () =>{
 else
   setQuantity > 0
 }
+//Stores price values when on change occurs or updates
 const[pricevalue, setPriceVal] = useState('');
 const[pricevalue2 , setPriceVal2] = useState('');
 const[pricevalue3 , setPriceVal3] = useState('');
-const handleCheckBox2 = () => {
-  if(document.getElementById('vatID2') !== disabled)
-  setCheckBox(true);
-  else
-  {
-  setCheckBox(false)
-  exVatProdVal2 = pricevalue2 * 85/100
-
-  }
-}
+//Handle Negative numbers for price of products
 const handleNegativePriceVal = () =>{
   if(prodSingleLineTot<0)
     setPriceVal('');
   else
     setPriceVal>0;
 }
-const handleClearforTable =()=>{
-    setPriceVal('0');
-}
 const [input,setInput] = useState('');
 const [input2] = useState('');
 const [name, SetName] = useState('');
-
-  const [queryVat, setVatQuery] = useState('');
+const [queryVat, setVatQuery] = useState('');
 const reference = useRef(null);
-    
+//Stores value of 15 when checkboxes are clicked for VAT
 const handleQueryChange2 = (e) => {
     if (e.target.checked){
       setVatQuery(e.target.value = 15);
@@ -241,8 +147,7 @@ const handleQueryChange2 = (e) => {
       setVatQuery(e.target.value = 0);
     }
   }
-
-  const [queryVat3, setVatQuery3] = useState('');
+const [queryVat3, setVatQuery3] = useState('');
 const handleQueryChange3 = (e) => {
     if (e.target.checked){
       setVatQuery3(e.target.value = 15);
@@ -250,6 +155,7 @@ const handleQueryChange3 = (e) => {
       setVatQuery3(e.target.value = 0);
     }
   }
+//Calculates product total include or excluding vat depending on whether checkboxes are clicked
 const handleProductLine2 = () =>{
   if(queryVat>0)
   {
@@ -259,7 +165,6 @@ const handleProductLine2 = () =>{
     return (pricevalue2 * quantity2 );
   }
 }
-
 const handleProductLine3 = () =>{
   if(queryVat3>0)
   {
@@ -269,10 +174,11 @@ const handleProductLine3 = () =>{
     return (pricevalue3 * quantity3 );
   }
 }
+//
 const prodSingleLineTot2 = handleProductLine2();
 const prodSingleLineTot3 = handleProductLine3();
 const prodSingleLineTot = pricevalue *input * quantity;
-
+//Calculates subtotals
 const subtotal = prodSingleLineTot + prodSingleLineTot2 + prodSingleLineTot3;
 /*
 const onDoubleClickHandler= () =>{
@@ -280,13 +186,12 @@ const onDoubleClickHandler= () =>{
     document.getElementById("demo2").innerHTML =+ input + ('1');
 }
 */
+//Handles operators of different operator functions
 useEffect(()=>{
 const element = document.getElementById("number+");
 element.addEventListener("click",
   function positive(value) {
-    
     document.getElementById("ops").innerHTML = ("+");
-    
   }
 );
 const element2 = document.getElementById("number-");
@@ -323,7 +228,7 @@ const handleDecrement3 = () =>{
   const [value, setValue] = useState('');
   const [value2, setValue2] = useState('');
   const [value3, setValue3] = useState('');
-
+//Sets the calculator display to less than 10 digits
   const onClickButton = (btn) => {
     if(value.length <10 && value2 === '')
     setValue(value + btn);
@@ -337,16 +242,10 @@ const handleDecrement3 = () =>{
     }
     else
       setValue2('')
-  } 
-
-  //const [result, setResult] = useState(0);
- // const [result2, setResult2] = useState(0);
-let result =0
+  }
+  //Displays the relevant operator functions to confirm which operator is selected when clicked
+  let result =0
   const addMinusMultipleFunction = () => {
-   // const isOps = (e) => operators.includes(e);
-   // let exp = ["+", "-", "*","."]
-   // console.log(exp.map(x => isOps(x) ? x + "is operator ": x))
-    
     switch(value2)
     {
     case "+":
@@ -359,37 +258,38 @@ let result =0
     return result = (Number(value)/Number(value3)) * 100 + "%";
     }
   }
-  /*
-  const AddDiscountFunction= () =>{
-    switch(value2)
-    {
-      case "%":
-      return result =  subtotal * (Number(value)/Number(value3));
+  const [gratuity, setGratuity] = useState('');
+  const onClickButtonforTipsGratuity = (btn) => {
+    if(addMinusMultipleFunction()>0){
+      setGratuity(addMinusMultipleFunction);
+    }
+    else{
+      setGratuity('');
     }
   }
-const discount =AddDiscountFunction();
-*/
-  const removeNaN = () =>{
-    if(subtotal!=undefined)
-    {
-      return subtotal;
+const [discounts, setDiscount] = useState('');
+  const onClickButtonforDiscounts = (btn) => {
+    if(addMinusMultipleFunction()>0){
+      setDiscount(addMinusMultipleFunction);
     }
-    else
-    {
-      return 0;
+    else{
+      setGratuity('');
     }
   }
+  
 // Clears the Calculator to NIL for Fresh Restart Calculations
-
-
 const ClearAll = () => {
  setValue('')
  setValue2('')
  setValue3('')
 }
+//Calculates subtotal after discount
 const subtotalValAfterDiscount = (Math.floor(subtotal));
+// Calculate total vat amount per invoice
 const vatAmt = (pricevalue2 * quantity2 * (queryVat/100)) + (pricevalue3 * quantity3 * (queryVat3/100));
+// Displays grand total of invoice
 const GrandTotal = subtotalValAfterDiscount;
+
 
 
 return (
@@ -416,7 +316,9 @@ return (
   <button className='button' id='number+' onClick={ClearAll}>Clear All</button>
 <button className='button' id='number-'value={setPriceVal}>Add Price</button>
 <button className='button'  id='number*' value={'*'}>PLU</button>
-<button className='button'  id='number*' value={'*'}>Discount%</button>
+<br></br>
+<button className='button'  onClick={onClickButtonforDiscounts}>Discount%</button>
+<button className='button' onClick={onClickButtonforTipsGratuity}>Add Gratuity</button>
 
 
 </div>
@@ -593,8 +495,9 @@ return (
               <td></td>
               <td></td>
               <td></td>
-              <td>Discounts(%)</td>
+              <td>Discounts(% OR AMOUNT)</td>
               <Display2 value2 = {value2}></Display2>
+              <td>{discounts}</td>
               <td onClick={result}></td>
           <td></td>
             </tr>
@@ -608,7 +511,7 @@ return (
               <td></td>
               <td></td>
               <td>VAT(15%)</td>
-              <Display3 value3={value3}></Display3>
+              <td></td>
               <td>{vatAmt}</td>
 
             </tr>
@@ -624,6 +527,21 @@ return (
               <td>Grand total Incl VAT(15%)</td>
               <td></td>
               <td><h2>{GrandTotal}</h2></td>
+            
+            </tr>
+                        <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Gratuity Amount</td>
+              <td></td>
+              <td>{gratuity}</td>
+              <td><h2></h2></td>
             
             </tr>
           </table>
