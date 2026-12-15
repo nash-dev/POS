@@ -9,13 +9,13 @@ import { dataFile } from './ProductList.tsx'
 function getDeviceDimensions()// get the width and height ofthe viewing device based on its OS
 {
     screenWidth = window.screen.width;// get the width
-    screenHeight = window.screen.height;                                                // get the height 
-    var computedPixelRatio =  (window.screen.availWidth / document.documentElement.clientWidth);                        // a more reliable measure of device pixel ratio due to android firefox bugs...
+    screenHeight = window.screen.height;// get the height
+    var computedPixelRatio =  (window.screen.availWidth / document.documentElement.clientWidth);// a more reliable measure of device pixel ratio due to android firefox bugs...
     computedPixelRatio = window.devicePixelRatio >= computedPixelRatio ? window.devicePixelRatio : computedPixelRatio;  // select whichever value is larger between pixel ratio methods
-    if (navigator.userAgent.indexOf('Android') != -1)                                   // if the client is on an android system
+    if (navigator.userAgent.indexOf('Android') != -1) // if the client is on an android system
     {
-        screenWidth = screenWidth / computedPixelRatio;                                 // divide the reported width by the pixel ratio
-        screenHeight = screenHeight / computedPixelRatio;                               // divide the reported height by the pixel ratio
+        screenWidth = screenWidth / computedPixelRatio;// divide the reported width by the pixel ratio
+        screenHeight = screenHeight / computedPixelRatio; // divide the reported height by the pixel ratio
     }
     //alert(screenWidth + " " + screenHeight + " " + window.devicePixelRatio + " " + computedPixelRatio);
 }
@@ -31,9 +31,7 @@ function TableProducts(name, price)
       <td><select key={prod.name}> {dataFile.map((p) =>p.name)}
         <option key={prod.name}>{[prod.price]}
         </option>
-
       </select>
-      
       </td>
       <td>{prod.price}</td>
     </tr>
@@ -102,11 +100,15 @@ function App() {
 //Select item set useState variable to store the keyid 
 const [selectedItem, setItem] = useState('');
 const keyid = dataFile.map(d => d.productID === selectedItem);
-/*
-const handleChange = (e, { value }) =>{
-    setItem(e.target.value)
+
+
+const handleSelection = (e) =>{
+    setItem(e.target)
       console.log("Value Selected")
-  }*/
+      console.log(setItem);
+  }
+
+
 //Stores the quantity variable in a get and set usestate variables
 const [quantity, setQuantity] = useState(0);
 const [quantity2, setQuantity2] = useState(0);
@@ -151,6 +153,14 @@ const handleNegativePriceVal = () =>{
 const [input,setInput] = useState('');
 const [input2] = useState('');
 const [name, SetName] = useState('');
+const [queryVat1, setVatQuery1] = useState('');
+const handleQueryChange1 = (e) => {
+    if (e.target.checked){
+      setVatQuery1(e.target.value = 15);
+    }else if(!e.target.checked) {
+      setVatQuery1(e.target.value = 0);
+    }
+  }
 const [queryVat, setVatQuery] = useState('');
 const reference = useRef(null);
 //Stores value of 15 when checkboxes are clicked for VAT
@@ -188,10 +198,19 @@ const handleProductLine3 = () =>{
     return (pricevalue3 * quantity3 );
   }
 }
+const handleProductLine1 = () =>{
+  if(queryVat1>0)
+  {
+    return (pricevalue * quantity )  + (pricevalue * quantity *queryVat1/100);
+  }
+  else{
+    return (pricevalue * quantity );
+  }
+}
 //
 const prodSingleLineTot2 = handleProductLine2();
 const prodSingleLineTot3 = handleProductLine3();
-const prodSingleLineTot = pricevalue *input * quantity;
+const prodSingleLineTot = handleProductLine1();
 //Calculates subtotals
 const subtotal = prodSingleLineTot + prodSingleLineTot2 + prodSingleLineTot3;
 /*
@@ -274,6 +293,7 @@ const handleDecrement3 = () =>{
     return result = (Number(value)/Number(value3)) * 100 + "%";
     }
   }
+  //UseState and Function to Handle Gratuity/Tips
   const [gratuity, setGratuity] = useState('');
   const onClickButtonforTipsGratuity = (btn) => {
     if(addMinusMultipleFunction()>0){
@@ -283,13 +303,24 @@ const handleDecrement3 = () =>{
       setGratuity('');
     }
   }
+    //UseState and Function to Handle Discounts
 const [discounts, setDiscount] = useState('');
   const onClickButtonforDiscounts = (btn) => {
     if(addMinusMultipleFunction()>0){
       setDiscount(addMinusMultipleFunction);
     }
     else{
-      setGratuity('');
+      setDiscount('');
+    }
+  }
+      //UseState and Function to Handle Add price for items not on pricelist
+
+  const onClickButtonforAddPrice = (btn) => {
+    if(addMinusMultipleFunction()>0){
+      setPriceVal(addMinusMultipleFunction);
+    }
+    else{
+      setPriceVal('');
     }
   }
   
@@ -298,11 +329,16 @@ const ClearAll = () => {
  setValue('')
  setValue2('')
  setValue3('')
+ setDiscount('')
+ setGratuity('')
+ setPriceVal('')
+ setPriceVal2('')
+ setPriceVal3('')
 }
 //Calculates subtotal after discount
-const subtotalValAfterDiscount = (Math.floor(subtotal));
+const subtotalValAfterDiscount = (Math.floor(subtotal)) - discounts + gratuity;
 // Calculate total vat amount per invoice
-const vatAmt = (pricevalue2 * quantity2 * (queryVat/100)) + (pricevalue3 * quantity3 * (queryVat3/100));
+const vatAmt = (pricevalue * quantity * (queryVat1/100)) + (pricevalue2 * quantity2 * (queryVat/100)) + (pricevalue3 * quantity3 * (queryVat3/100));
 // Displays grand total of invoice
 const GrandTotal = subtotalValAfterDiscount;
 
@@ -330,7 +366,7 @@ return (
       <ButtonPanelOps onClickButton2={onClickButton2}></ButtonPanelOps>
 <div className='button-panel2'>
   <button className='button' onClick={ClearAll}>Clear All</button>
-<button className='button' value={setPriceVal}>Add Price</button>
+<button className='button' onClick={onClickButtonforAddPrice}>Add Price</button>
 <button className='button'  >PLU</button>
 <br></br>
 <button className='button'  onClick={onClickButtonforDiscounts}>Discount%</button>
@@ -380,12 +416,26 @@ return (
           -
         </button>
                 <br></br>
-                <td>
+                <td>    <div ref={reference}>
+            <label htmlFor="one" className="block">
+              <input
+                type="checkbox"
+                id="two"
+                onChange={handleQueryChange1}
+                value="15"
+                defaultChecked={0}
+                className="m-3"
+              />
+              {queryVat1}%
+              
+            </label>
+    </div>
                 </td>
                 <br></br>
-                <td></td>
+                <td>{pricevalue}</td>
                 <br></br>
                 <td><label onChange={handleNegativePriceVal}>{prodSingleLineTot}</label></td>
+                
             </tr>
             <tr>
               <td>
@@ -394,7 +444,7 @@ return (
                 <br></br>
                 <p></p>
                 <td><label className='hero' >Choose Item:</label>
-                  <select  className='counter'  name="cars" id="cars">
+                  <select  onClick={handleSelection} className='counter'  name="cars" id="cars">
                   {dataFile.map(d =>(
                   <option id='selectOption' value={pricevalue} key={d.productID}>{d.name}{d.size}{d.currency}{(d.price)}</option>
                   ))}
@@ -499,7 +549,7 @@ return (
               <td></td>
               <td></td>
               <td></td>
-              <td>Subtotal</td>
+              <td>Subtotal(Incl VAT)</td>
               <td></td>
               <td><h2>{subtotalValAfterDiscount}</h2></td>
             </tr>

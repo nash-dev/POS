@@ -133,6 +133,7 @@ import
 
 div.tablecontainer {
   overflow-x: auto;
+  table-layout: auto;
 }
 #next-steps ul {
   list-style: none;
